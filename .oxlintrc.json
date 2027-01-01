@@ -1,0 +1,42 @@
+{
+	"$schema": "./node_modules/oxlint/configuration_schema.json",
+	"plugins": ["typescript", "react"],
+	"categories": {
+		"correctness": "error"
+	},
+	"env": {
+		"browser": true,
+		"es2022": true
+	},
+	"ignorePatterns": ["**/*.js", "dist/"],
+	"rules": {
+		"no-implicit-coercion": "off",
+		"no-return-assign": "error",
+		"no-bitwise": "error",
+		"one-var": "error",
+		"no-var": "error",
+		"no-magic-numbers": [
+			"error",
+			{
+				"ignore": [-1, 0, 1, 2, 6, 60, 90, 100, 180, 360, 1000]
+			}
+		],
+		"react/exhaustive-deps": "warn",
+		"react/rules-of-hooks": "error",
+		"typescript/no-explicit-any": "warn",
+		"typescript/ban-ts-comment": "error",
+		"typescript/no-non-null-assertion": "warn",
+		"typescript/no-inferrable-types": "error",
+		"typescript/no-namespace": "error",
+		"typescript/triple-slash-reference": "error",
+		"id-match": ["error", "^_*([a-zA-Z][a-zA-Z0-9]*|[A-Z][A-Z0-9_]*?)_*$"],
+		"typescript/ban-types": "error",
+		"typescript/no-empty-interface": "error",
+		"typescript/no-var-requires": "error",
+		"typescript/no-extra-non-null-assertion": "error",
+		"typescript/prefer-as-const": "error",
+		"typescript/no-misused-new": "error",
+		"typescript/no-this-alias": "error",
+		"no-unused-vars": "warn"
+	}
+}

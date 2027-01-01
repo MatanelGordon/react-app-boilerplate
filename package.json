@@ -1,20 +1,19 @@
 {
 	"name": "react-app-boilerplate",
-	"private": true,
 	"version": "0.0.0",
-	"browserslist": [
-		"defaults"
-	],
+	"private": true,
 	"scripts": {
 		"check": "tsc --noEmit",
 		"dev": "vite",
 		"build": "npm run check && vite build",
-		"format": "prettier -w src",
+		"format": "oxfmt src",
 		"preview": "vite preview",
 		"prepare": "husky install",
 		"test": "vitest run",
 		"test:dev": "vitest",
-		"test:ui": "vitest --ui"
+		"test:ui": "vitest --ui",
+		"lint": "oxlint",
+		"format:check": "oxfmt --check src"
 	},
 	"dependencies": {
 		"jsdom": "^22.1.0",
@@ -25,26 +24,27 @@
 		"@testing-library/react": "^14.0.0",
 		"@types/react": "^18.0.27",
 		"@types/react-dom": "^18.0.10",
-		"@typescript-eslint/eslint-plugin": "^5.61.0",
-		"@typescript-eslint/parser": "^5.61.0",
-		"@vitejs/plugin-react-swc": "^3.0.0",
-		"@vitest/ui": "^0.33.0",
+		"@vitejs/plugin-react": "^6.4.0",
+		"@vitest/ui": "^5.1.2",
 		"autoprefixer": "^10.4.14",
-		"eslint": "^8.44.0",
-		"eslint-config-prettier": "^8.8.0",
-		"eslint-plugin-import": "npm:eslint-plugin-i@^2.27.5-4",
-		"eslint-plugin-react-hooks": "^4.6.0",
 		"husky": "^8.0.3",
 		"lint-staged": "^13.2.3",
+		"oxfmt": "^0.85.0",
+		"oxlint": "^1.100.0",
 		"postcss": "^8.4.25",
 		"postcss-scss": "^4.0.6",
-		"prettier": "^3.0.0",
 		"sass": "^1.63.6",
 		"stylelint": "^15.10.1",
 		"stylelint-config-recommended": "^13.0.0",
 		"stylelint-config-standard-scss": "^10.0.0",
-		"typescript": "^4.9.3",
-		"vite": "^4.1.0",
-		"vitest": "^0.33.0"
+		"typescript": "^5.9.3",
+		"vite": "^8.4.6",
+		"vitest": "^5.1.2"
+	},
+	"browserslist": [
+		"defaults"
+	],
+	"engines": {
+		"node": "^22.12.0 || ^24.0.0 || >=26.0.0"
 	}
 }

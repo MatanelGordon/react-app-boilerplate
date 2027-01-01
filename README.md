@@ -8,9 +8,9 @@ Technologies:
 - Typescript
 - SCSS
 - postCSS
-- eslint + prettier
+- Oxlint + Oxfmt
 - husky 🐶 + lint-staged
-- Vitest ⚡
+- Vite + Vitest ⚡
 
 Features:
 
@@ -20,6 +20,8 @@ Features:
 - CSS Modules support
 
 ## Usage
+
+Requires Node.js 22.12+ (22.x), 24.x, or 26+. Install dependencies with `npm ci` after cloning.
 
 ### Using `degit`
 
@@ -54,6 +56,15 @@ To Build the project, run the following command:
 ```bash
 npm run build
 ```
+
+### Linting and formatting
+
+- `npm run lint` checks TypeScript and React code with Oxlint.
+- `npm run format` formats source files using Oxfmt.
+- `npm run format:check` checks source formatting.
+- The pre-commit hook also runs Stylelint on staged CSS and SCSS files.
+
+Oxlint uses a general identifier naming pattern because its native rules do not provide the original selector-specific TypeScript naming convention. Oxfmt handles indentation.
 
 ### Running tests
 
