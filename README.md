@@ -1,86 +1,114 @@
+<div align="center">
+
 # React App Boilerplate
 
-A Boilerplate for building react components using typescript and storybook
+A lightweight React + TypeScript starter with Vite, fast developer tooling, and testing built in.
 
-Technologies:
+[![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vite.dev/)
+[![Oxlint](https://img.shields.io/badge/Oxlint-333333?style=flat-square&logo=oxc&logoColor=white)](https://oxc.rs/docs/guide/usage/linter)
+[![Oxfmt](https://img.shields.io/badge/Oxfmt-333333?style=flat-square&logo=oxc&logoColor=white)](https://oxc.rs/docs/guide/usage/formatter)
+[![Vitest](https://img.shields.io/badge/Vitest-729B1B?style=flat-square&logo=vitest&logoColor=white)](https://vitest.dev/)
 
-- React
-- Typescript
-- SCSS
-- postCSS
-- Oxlint + Oxfmt
-- husky 🐶 + lint-staged
-- Vite + Vitest ⚡
+[Quick start](#quick-start) · [Tech stack](#tech-stack) · [Commands](#commands) · [Configuration](#configuration)
 
-Features:
+</div>
 
-- Unit Tests (using `vitest`)
-- **Full control** over each configuration
-- CSS Preprocessors support
-- CSS Modules support
+## Quick start
 
-## Usage
+**Requirements:** Node.js 22.12+ (22.x), 24.x, or 26+, and npm.
 
-Requires Node.js 22.12+ (22.x), 24.x, or 26+. Install dependencies with `npm ci` after cloning.
-
-### Using `degit`
-
-to get the boilerplate type the following:
+Create a fresh project with [degit](https://github.com/Rich-Harris/degit):
 
 ```bash
-npx degit https://github.com/MatanelGordon/react-app-boilerplate.git <directory name>
-```
-
-### Using git
-
-to get the boilerplate type the following:
-
-```bash
-git clone --depth 0 https://github.com/MatanelGordon/react-app-boilerplate.git <directory name>
-```
-
-### Dev Server
-
-To run a dev server, use the following command:
-
-```bash
+npx degit MatanelGordon/react-app-boilerplate#main my-app
+cd my-app
+git init
+npm ci
 npm run dev
 ```
 
-> NOTE: You can also use yarn / pnpm
-
-### Building the project
-
-To Build the project, run the following command:
+<details>
+<summary>Alternatively, clone the repository</summary>
 
 ```bash
-npm run build
+git clone --depth 1 https://github.com/MatanelGordon/react-app-boilerplate.git my-app
+cd my-app
+npm ci
+npm run dev
 ```
 
-### Linting and formatting
+</details>
 
-- `npm run lint` checks TypeScript and React code with Oxlint.
-- `npm run format` formats source files using Oxfmt.
-- `npm run format:check` checks source formatting.
-- The pre-commit hook also runs Stylelint on staged CSS and SCSS files.
+Open the local URL printed by Vite to start developing.
 
-Oxlint uses a general identifier naming pattern because its native rules do not provide the original selector-specific TypeScript naming convention. Oxfmt handles indentation.
+## Tech stack
 
-### Running tests
+| Area         | Tools                                  | Features                                                            |
+| ------------ | -------------------------------------- | ------------------------------------------------------------------- |
+| Application  | React, TypeScript                      | Typed components and JSX                                            |
+| Build        | Vite                                   | Fast development server, hot module replacement, production bundles |
+| Code quality | Oxlint, Oxfmt                          | Fast linting, React Hooks checks, consistent formatting             |
+| Testing      | Vitest, React Testing Library, jsdom   | Component and unit tests, watch mode, interactive test UI           |
+| Styling      | Sass, PostCSS, Autoprefixer, Stylelint | SCSS, CSS Modules, vendor prefixes, stylesheet linting              |
+| Git workflow | Husky, lint-staged                     | Automated checks on commit and push                                 |
 
-There are several different ways to run tests:
+## Commands
 
-- `npm run test` - will run all tests
-- `npm run test:dev` - will run all tests when a file changes
-- `npm run test:ui` - will open a webview with all the tests and run them on change
+Run these from the project root.
 
-## Monorepo Integration
+| Command                | Description                                      |
+| ---------------------- | ------------------------------------------------ |
+| `npm run dev`          | Start the development server                     |
+| `npm run build`        | Type-check and build for production into `dist/` |
+| `npm run preview`      | Preview the production build locally             |
+| `npm run check`        | Run the TypeScript type checker                  |
+| `npm run lint`         | Check code with Oxlint                           |
+| `npm run format`       | Format source files with Oxfmt                   |
+| `npm run format:check` | Verify source formatting                         |
+| `npm test`             | Run the test suite once                          |
+| `npm run test:dev`     | Run tests in watch mode                          |
+| `npm run test:ui`      | Open the interactive Vitest UI                   |
 
-### Using Turborepo
+### Git hooks
 
-install the boilerplate inside `apps/`
+- **Pre-commit:** lint and format staged TypeScript files, format JSON and JavaScript, and lint and format CSS and SCSS.
+- **Pre-push:** run TypeScript checks and the test suite.
 
+The hooks are installed automatically by `npm ci` or `npm install`.
 
-### Using Nx Package-based
+## Project structure
 
-install the boilerplate inside `apps/`
+```text
+.
+├── public/             Static assets
+├── src/
+│   ├── assets/         Application assets
+│   ├── styles/         Global SCSS
+│   ├── App.tsx         Example React component
+│   ├── App.test.tsx    Example component test
+│   └── main.tsx        Application entry point
+├── .husky/             Git hooks
+└── vite.config.mts     Vite and Vitest configuration
+```
+
+## Configuration
+
+Each tool has its own configuration file, so you can adapt the starter to your project.
+
+| File                                         | Purpose                             |
+| -------------------------------------------- | ----------------------------------- |
+| [`vite.config.mts`](vite.config.mts)         | Vite, React plugin, and Vitest      |
+| [`tsconfig.json`](tsconfig.json)             | TypeScript compiler settings        |
+| [`.oxlintrc.json`](.oxlintrc.json)           | Oxlint rules and naming conventions |
+| [`.oxfmtrc.json`](.oxfmtrc.json)             | Formatting preferences              |
+| [`stylelint.config.js`](stylelint.config.js) | Stylesheet lint rules               |
+| [`postcss.config.js`](postcss.config.js)     | PostCSS and Autoprefixer            |
+| [`.lintstagedrc.json`](.lintstagedrc.json)   | Staged-file checks                  |
+
+Oxlint includes React Hooks checks, TypeScript rules, magic-number exceptions, and a general identifier naming pattern. Oxfmt handles indentation and formatting.
+
+## Monorepo integration
+
+Use this starter as an application under `apps/` in a [Turborepo](https://turbo.build/repo) or package-based [Nx](https://nx.dev/) workspace. Install dependencies using your workspace package manager and configure the Git hooks at the repository root.
