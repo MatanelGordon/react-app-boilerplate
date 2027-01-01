@@ -37,6 +37,20 @@
 		"typescript/prefer-as-const": "error",
 		"typescript/no-misused-new": "error",
 		"typescript/no-this-alias": "error",
-		"no-unused-vars": "warn"
+		"no-unused-vars": "warn",
+		"typescript/adjacent-overload-signatures": "error",
+		"no-array-constructor": "error",
+		"no-empty-function": "error",
+		"typescript/no-unnecessary-type-constraint": "error",
+		"no-case-declarations": "error",
+		"no-empty": "error",
+		"no-fallthrough": "error",
+		"no-inner-declarations": "error",
+		"no-prototype-builtins": "error",
+		"no-regex-spaces": "error",
+		"no-unexpected-multiline": "error",
+		"prefer-const": "error",
+		"prefer-rest-params": "error",
+		"eslint/prefer-spread": "error"
 	}
 }

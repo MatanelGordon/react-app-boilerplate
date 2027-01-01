@@ -17,7 +17,7 @@ A lightweight React + TypeScript starter with Vite, fast developer tooling, and 
 
 ## Quick start
 
-**Requirements:** Node.js 22.12+ (22.x), 24.x, or 26+, and npm.
+**Requirements:** Node.js 22.22.1+ (22.x), 24.x, or 26+, and npm.
 
 Create a fresh project with [degit](https://github.com/Rich-Harris/degit):
 
